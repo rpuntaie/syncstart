@@ -38,7 +38,6 @@ from syncstart import file_offset
 
 import matplotlib
 matplotlib.use('TkAgg')
-import cv2
 from matplotlib import pyplot as plt
 import pylab
 import numpy as np
@@ -119,6 +118,10 @@ def get_max_rate(in1,in2):
 
 
 def read_video(input_video):
+  # Imported here, not at module level: only the video comparison (-v)
+  # needs OpenCV, and a broken OpenCV install (e.g. a missing shared
+  # library pulled in by cv2) must not break the audio comparison.
+  import cv2
   # Open input video
   cap = cv2.VideoCapture(str(input_video))
   # Check if the video file was opened successfully
