@@ -37,7 +37,6 @@ from syncstart import file_offset
 """
 
 import matplotlib
-matplotlib.use('TkAgg')
 from matplotlib import pyplot as plt
 import pylab
 import numpy as np
