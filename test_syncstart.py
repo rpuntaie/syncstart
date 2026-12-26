@@ -4,11 +4,25 @@
 Tests for `syncstart` package.
 """
 
+import subprocess
+import sys
+
 import pytest
 
 from syncstart import *
 from scipy.io import wavfile
 import numpy as np
+
+def test_import_preserves_backend():
+  # Import in a fresh interpreter so the module above is not cached.
+  subprocess.run([sys.executable, '-c', """
+import matplotlib
+matplotlib.use('Agg')
+import syncstart
+assert matplotlib.get_backend().lower() == 'agg', matplotlib.get_backend()
+from matplotlib import pyplot as plt
+plt.figure().canvas.draw()
+"""], check=True)
 
 def to_files(sr,s1,s2,p):
   wav1 = p / "wav1.wav"
