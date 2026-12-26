@@ -427,4 +427,5 @@ def main():
   file_offset()
 
 if __name__ == '__main__':
-    main()
+  matplotlib.use('TkAgg')
+  main()
